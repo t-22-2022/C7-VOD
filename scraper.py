@@ -91,7 +91,13 @@ def main():
         )
         response.raise_for_status()
 
-    except requests.RequestException:
+        except requests.RequestException as e:
+
+        print("[DEBUG] Error type:", type(e).__name__)
+
+        if e.response is not None:
+            print("[DEBUG] HTTP Status:", e.response.status_code)
+
         raise SystemExit("[ERROR] Source request failed")
 
     drama = parse_drama(response.text)
